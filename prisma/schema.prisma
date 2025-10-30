@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model SavedUser {
+  id        Int         @id @default(autoincrement())
+  gender    String
+  email     String      @unique
+  name      Name?
+  location  Location?
+  picture   Picture?
+}
+
+model Name {
+  id         Int        @id @default(autoincrement())
+  first      String
+  last       String
+  savedUser  SavedUser? @relation(fields: [savedUserId], references: [id])
+  savedUserId Int?      @unique
+}
+
+model Location {
+  id          Int        @id @default(autoincrement())
+  city         String
+  country      String
+  coordinates  Coordinate?
+  savedUser   SavedUser? @relation(fields: [savedUserId], references: [id])
+  savedUserId Int?       @unique 
+}
+
+model Picture {
+  id          Int        @id @default(autoincrement())
+  large       String
+  savedUser   SavedUser? @relation(fields: [savedUserId], references: [id])
+  savedUserId Int?       @unique
+}
+
+
+model Coordinate {
+  id    Int    @id @default(autoincrement())
+  location  Location @relation(fields: [locationId], references: [id])
+  locationId Int    @unique
+  latitude String
+  longitude String
+}

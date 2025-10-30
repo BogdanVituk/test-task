@@ -5,7 +5,7 @@ A Next.js application for viewing and saving user information with current weath
 
 ## Tech Stack
 
-- **Frontend**: Next.js 13 (App Router)
+- **Frontend**: Next.js 16 
 - **State Management**: Redux Toolkit
 - **UI Library**: ShadCN UI components + TailwindCSS
 - **Backend**: Next.js API routes

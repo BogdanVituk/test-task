@@ -5,26 +5,32 @@ const prisma = new PrismaClient()
 
 export async function GET() {
 
-    const users = await prisma.savedUser.findMany({
-    include: {
-        name: true,
-        location: {
+   try {
+     const users = await prisma.savedUser.findMany({
         include: {
-            coordinates: true
-        }
-        },
-        picture: true
-    } });
+            name: true,
+            location: {
+            include: {
+                coordinates: true
+            }
+            },
+            picture: true
+        } });
 
     return NextResponse.json(users);
     
+   } catch (error) {
+    console.error('Error fetching users:', error);
+    return NextResponse.json({ error: 'Failed fetch users' }, { status: 500 });
+   }
 }
 
 
 
 export async function  POST(req: NextRequest) {
-    const data = await req.json();
-    const newUser = await prisma.savedUser.create({ 
+    try {
+       const data = await req.json();
+       const newUser = await prisma.savedUser.create({ 
     data: {
         gender: data.gender,
         email: data.email,
@@ -60,7 +66,13 @@ export async function  POST(req: NextRequest) {
         }
         },
         picture: true
-    } })
+        }})
 
     return NextResponse.json(newUser);
+    
+   } catch (error) {
+    console.error('Error create users:', error);
+    return NextResponse.json({ error: 'Failed create users' }, { status: 500 });
+   }
+
 }

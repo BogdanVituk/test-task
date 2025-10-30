@@ -28,7 +28,7 @@ export default function Saved() {
   return (
     <div className="">
       <Container>
-        {users.length === 0 ? <p>No saved users found.</p> : <UserList users={users} showSaveButton={false} />}
+        {!users?.length ? <p>No saved users found.</p> : <UserList users={users} showSaveButton={false} />}
       </Container>
     </div>
   );
